@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Plasma Clicker | Quantum Energy Simulator</title>
+    <meta name="description" content="Harness the cosmic power of quantum plasma! Click the plasma core, unlock energy upgrades, build Dyson Swarms, and colonize the galaxy in this beautiful interactive sci-fi clicker.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Cosmic Plasma Clicker">
+    <meta property="og:description" content="Generate quantum energy, upgrade power generator reactors, and unlock stellar achievements in this beautiful HTML5 clicker.">
+    <meta property="og:type" content="website">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Space Background Stars -->
+    <div class="stars"></div>
+
+    <!-- Main Container -->
+    <main class="game-container" id="game-container">
+        
+        <!-- Left Side: Interactive Core & Stats -->
+        <section class="panel-left">
+            <!-- Header menu -->
+            <header class="game-header">
+                <h1 class="game-title">Cosmic Plasma</h1>
+                <div style="display: flex; gap: 10px;">
+                    <button class="settings-btn" id="achievements-btn" onclick="openAchievements()">Achievements</button>
+                    <button class="settings-btn" id="settings-btn" onclick="openSettings()">Control Panel</button>
+                </div>
+            </header>
+
+            <!-- Plasma Resource Count Display -->
+            <div class="score-container">
+                <div class="resource-label">Stored Plasma</div>
+                <div class="resource-count" id="energy-count">0</div>
+                <div class="resource-per-sec" id="energy-sec">0 EPS</div>
+            </div>
+
+            <!-- Clicker area (Core and rings) -->
+            <div class="clicker-area">
+                <canvas id="particle-canvas"></canvas>
+                <div class="plasma-container" id="plasma-container">
+                    <div class="orbit-ring ring-outer"></div>
+                    <div class="orbit-ring ring-mid"></div>
+                    <div class="orbit-ring ring-inner"></div>
+                    <div class="plasma-core" id="plasma-core"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Stats Bar -->
+            <footer class="stats-summary">
+                <div class="stat-item">
+                    <div class="stat-val" id="click-power-stat">+1</div>
+                    <div class="stat-lbl">Click Power</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val" id="total-clicks-stat">0</div>
+                    <div class="stat-lbl">Total Clicks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-val" id="time-stat">0:00</div>
+                    <div class="stat-lbl">Stellar Time</div>
+                </div>
+            </footer>
+        </section>
+
+        <!-- Right Side: Upgrades Shop -->
+        <aside class="panel-right">
+            <nav class="shop-tabs">
+                <button class="tab-btn active" id="tab-click">Upgrades</button>
+                <button class="tab-btn" id="tab-auto">Automation</button>
+            </nav>
+            <div class="shop-content" id="shop-content">
+                <!-- Shop items will be dynamically injected by JS -->
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="overlay-settings">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSettings()">&times;</button>
+            <h2 class="modal-title">Control Panel</h2>
+            
+            <div class="settings-list">
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>Audio SFX</h4>
+                        <p>Synthesized audio signals on actions</p>
+                    </div>
+                    <div class="setting-ctrl">
+                        <label class="switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <h4>Particle Sparks</h4>
+                        <p>Visual plasma discharge explosions</p>
+                    </div>
+                    <div class="setting-ctrl">
+                        <label class="switch">
+                            <input type="checkbox" id="particles-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="danger-btn" id="reset-btn">Purge Save & Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div class="modal-overlay" id="overlay-achievements">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAchievements()">&times;</button>
+            <h2 class="modal-title">Stellar Achievements</h2>
+            <div class="achievements-list" id="achievements-list">
+                <!-- Achievement cards will be dynamically injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
